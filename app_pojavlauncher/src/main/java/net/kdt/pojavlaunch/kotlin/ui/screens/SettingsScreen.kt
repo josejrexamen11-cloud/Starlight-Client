@@ -59,6 +59,8 @@ import net.kdt.pojavlaunch.CustomControlsActivity
 import net.kdt.pojavlaunch.EfficientAndroidLWJGLKeycode
 import net.kdt.pojavlaunch.Tools
 import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension
+import net.kdt.pojavlaunch.mods.ModMenu
+import net.kdt.pojavlaunch.mods.ModModule
 import net.kdt.pojavlaunch.multirt.MultiRTConfigDialog
 import net.kdt.pojavlaunch.plugins.LibraryPlugin
 import net.kdt.pojavlaunch.prefs.LauncherPreferences
@@ -311,6 +313,24 @@ fun MainSettings(onNavigate: (SettingsPage) -> Unit) {
                     imageVector = Icons.Default.Science,
                     onClick = { onNavigate(SettingsPage.EXPERIMENTAL) }
                 )
+            }
+        }
+
+        item {
+            PreferenceGroup(title = "Mod Menu") {
+                ModModule.values().forEach { module ->
+                    var enabled by remember { mutableStateOf(ModMenu.isEnabled(context, module)) }
+                    PreferenceSwitch(
+                        title = module.title,
+                        summary = module.summary,
+                        imageVector = Icons.Default.Speed,
+                        checked = enabled,
+                        onCheckedChange = {
+                            enabled = it
+                            ModMenu.setEnabled(context, module, it)
+                        }
+                    )
+                }
             }
         }
 

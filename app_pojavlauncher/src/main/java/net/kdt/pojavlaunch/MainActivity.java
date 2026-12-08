@@ -51,6 +51,7 @@ import net.kdt.pojavlaunch.customcontrols.mouse.HotbarView;
 import net.kdt.pojavlaunch.instances.Instance;
 import net.kdt.pojavlaunch.instances.Instances;
 import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
+import net.kdt.pojavlaunch.mods.ModOverlay;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import net.kdt.pojavlaunch.prefs.QuickSettingSideDialog;
 import net.kdt.pojavlaunch.services.GameService;
@@ -88,6 +89,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     private GyroControl mGyroControl = null;
     private ControlLayout mControlLayout;
     private HotbarView mHotbarView;
+    private ModOverlay mModOverlay;
     private volatile AndroidClipboardProvider mClipboardProvider;
 
     Instance instance;
@@ -136,6 +138,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     protected void initLayout(int resId) {
         setContentView(resId);
         bindValues();
+
+        mModOverlay = new ModOverlay(this);
+        mModOverlay.attach();
 
         drawerLayout.setFitsSystemWindows(false);
 
@@ -248,6 +253,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         ContextExecutor.setActivity(this);
         if(PREF_ENABLE_GYRO) mGyroControl.enable();
         updateCursorFromPrefs();
+        if (mModOverlay != null) mModOverlay.start();
 
     }
 
@@ -255,6 +261,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     protected void onPause() {
         ContextExecutor.clearActivity();
         mGyroControl.disable();
+        if (mModOverlay != null) mModOverlay.stop();
 
         if (GLFW.isGrabbing()){
             CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ESCAPE);
