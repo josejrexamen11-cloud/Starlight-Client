@@ -1,5 +1,5 @@
-# Remove HyperLauncher account data
-Hyper Launcher uses two types of accounts:
+# Remove Starlight Client account data
+Starlight Client uses two types of accounts:
 - Local accounts
 - Microsoft accounts
 <br>

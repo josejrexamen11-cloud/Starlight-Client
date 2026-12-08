@@ -604,10 +604,10 @@ fun TopBar(
             8 -> "About"
             else -> {
                 when (currentFragmentTag) {
-                    MainMenuFragment.TAG -> "HyperLauncher"
+                    MainMenuFragment.TAG -> "Starlight Client"
                     "FileSelectorFragment" -> "Select File"
                     "InstanceEditorFragment" -> "Edit Instance"
-                    null -> "HyperLauncher"
+                    null -> "Starlight Client"
                     else -> currentFragmentTag.substringAfterLast('.').replace("Fragment", "")
                 }
             }
@@ -658,14 +658,14 @@ fun TopBar(
                     }
 
                     Text(
-                        text = "HyperLauncher",
+                        text = "Starlight Client",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.clickable(onClick = onAboutClick)
                     )
 
-                    if (isAnyScreenOpen && title != "HyperLauncher") {
+                    if (isAnyScreenOpen && title != "Starlight Client") {
                         Text(
                             text = " — ",
                             modifier = Modifier.padding(horizontal = 4.dp),
@@ -1668,7 +1668,7 @@ fun AboutScreen() {
             )
 
             Text(
-                text = "HyperLauncher",
+                text = "Starlight Client",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -1741,7 +1741,7 @@ fun AboutScreen() {
                         text = """1. This app does not send any sensitive data, and uses network only for downloading game resources, mods or other content.
 2. This app does not collect any sensitive data while you are running the game.
 3. Some sensitive data is stored in crash reports after the game crashes, but it's not shared to the developer or any third parties
-4. Hyper Launcher developers reserve the right to update this privacy policy without prior notification.""",
+4. Starlight Client developers reserve the right to update this privacy policy without prior notification.""",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         lineHeight = 20.sp

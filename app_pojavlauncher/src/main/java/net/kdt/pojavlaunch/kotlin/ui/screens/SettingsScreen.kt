@@ -506,7 +506,7 @@ fun AppearanceSettings() {
                     PreferenceList(
                         title = "Theme Selection",
                         summary = "Select a handcrafted color palette",
-                        entries = arrayOf("Hyper Launcher", "Embermire", "Velvet Rose", "Mistwave", "Glacier", "Verdant Field", "Urban Ash", "Verdant Dawn"),
+                        entries = arrayOf("Starlight Client", "Embermire", "Velvet Rose", "Mistwave", "Glacier", "Verdant Field", "Urban Ash", "Verdant Dawn"),
                         entryValues = arrayOf(
                             ColorThemeType.MONOCHROME,
                             ColorThemeType.EMBERMIRE,
@@ -1853,7 +1853,7 @@ fun MiscSettings() {
             PreferenceGroup(title = "Launcher Updates") {
                 PreferenceItem(
                     title = "Check for Updates",
-                    summary = "Manually check if a newer version of Hyper Launcher is available",
+                    summary = "Manually check if a newer version of Starlight Client is available",
                     imageVector = Icons.Default.Bolt,
                     onClick = {
                         coroutineScope.launch {
